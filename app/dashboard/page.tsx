@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AppShell from "@/components/layout/AppShell";
+import { useRouter } from "next/navigation";
 
 const CANDIDATES = [
   { id: 1, name: "Dhimas Adit", email: "dhimas@gmail.com", major: "Teknik Informatika", status: "Passed", initials: "DA", color: "#5483B3" },
@@ -91,6 +92,7 @@ function DonutChart() {
 
 export default function DashboardPage() {
   const [search, setSearch] = useState("");
+  const router = useRouter();
   const filtered = CANDIDATES.filter(c =>
     c.name.toLowerCase().includes(search.toLowerCase()) ||
     c.major.toLowerCase().includes(search.toLowerCase())
@@ -169,7 +171,7 @@ export default function DashboardPage() {
                 </td>
                 <td><span className="major-tag">{c.major}</span></td>
                 <td>
-                  <button className="action-btn">
+                  <button className="action-btn" onClick={() => router.push(`/evaluation?id=${c.id}&name=${encodeURIComponent(c.name)}&major=${encodeURIComponent(c.major)}&status=${encodeURIComponent(c.status)}`)}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     View Portfolio
                   </button>
